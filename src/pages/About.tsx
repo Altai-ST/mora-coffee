@@ -36,7 +36,7 @@ export default function About() {
 
       <div className="wrap">
         <Reveal variant="clip" className="about-wide">
-          <Photo name="interior-bar" alt={t('about.imgCounter')} sizes="100vw" priority />
+          <Photo name="interior-window" alt={t('about.imgWindow')} sizes="100vw" priority />
         </Reveal>
       </div>
 

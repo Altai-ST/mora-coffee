@@ -380,3 +380,19 @@
   color: var(--washi);
   font-size: 0.875rem;
 }
+
+.boot {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  letter-spacing: 0.16em;
+  color: var(--kuri);
+  animation: boot-in 0.6s ease 0.3s both;
+}
+@keyframes boot-in {
+  from {
+    opacity: 0;
+  }
+}

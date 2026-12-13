@@ -9,9 +9,15 @@ export function normalizeKgPhone(input: string): string | null {
 
 /** Мягкая маска при вводе: оставляет +996 и группирует цифры. */
 export function maskKgPhone(input: string): string {
-  let digits = input.replace(/\D/g, '')
+  const raw = input.replace(/\D/g, '')
+  const plus = input.trim().startsWith('+')
+  // даём спокойно набрать или стереть код страны по символу
+  if (raw === '') return plus ? '+' : ''
+  if (plus && '996'.startsWith(raw)) return '+' + raw
+  let digits = raw
   if (digits.startsWith('996')) digits = digits.slice(3)
-  digits = digits.slice(0, 9)
+  // местный формат 0555 123 456: коды операторов с нуля не начинаются
+  digits = digits.replace(/^0+/, '').slice(0, 9)
   const groups = [digits.slice(0, 3), digits.slice(3, 6), digits.slice(6, 9)].filter(Boolean)
   return groups.length ? `+996 ${groups.join(' ')}` : input.trim() === '' ? '' : '+996 '
 }

@@ -11,7 +11,14 @@
     <meta name="theme-color" content="#efe9df" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="preload" as="image" href="/images/hero-cup-640.webp" type="image/webp" />
+    <link rel="preload" as="image" href="/images/hero-cup-640.webp" type="image/webp" fetchpriority="high" />
+    <link
+      rel="preload"
+      as="image"
+      type="image/webp"
+      imagesrcset="/images/interior-counter-640.webp 640w, /images/interior-counter-1280.webp 1080w"
+      imagesizes="(min-width: 900px) 42vw, 82vw"
+    />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="MŌRA Coffee — кофе в ритме тишины" />
     <meta property="og:description" content="Спешелти-кофейня в Бишкеке. Демонстрационный сайт для портфолио." />

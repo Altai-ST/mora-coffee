@@ -31,7 +31,6 @@
 | `public/images/interior-window-*.webp` | [Takafumi Yamashita](https://unsplash.com/@yamashita0129) | https://unsplash.com/photos/FTvkl9IJ5zw |
 | `public/images/interior-counter-*.webp` | [isaac.](https://unsplash.com/@theisaacmatthew) | https://unsplash.com/photos/0HTG77dXHyY |
 | `public/images/interior-table-*.webp` | [Dmitrii Filatov](https://unsplash.com/@dmitrii_filatov) | https://unsplash.com/photos/j6ERcKXdlXw |
-| `public/images/interior-bar-*.webp` | [Keghan Crossland](https://unsplash.com/@keghancphoto) | https://unsplash.com/photos/ZZxmc66SjfM |
 | `public/images/interior-chairs-*.webp` | [JIRAN FAMILY](https://unsplash.com/@jiranfamily) | https://unsplash.com/photos/cceRffKgi6k |
 | `public/images/beans-bowl-*.webp` | [Alin Luna](https://unsplash.com/@alin_luna) | https://unsplash.com/photos/lGl3spVIU0g |
 | `public/images/beans-cup-*.webp` | [pariwat pannium](https://unsplash.com/@pariwatt) | https://unsplash.com/photos/S8daAB_nJSg |

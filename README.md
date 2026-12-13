@@ -1,32 +1,90 @@
-# React + TypeScript + Vite
+# MŌRA Coffee — демо-сайт кофейни
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Демонстрационный сайт вымышленной премиальной кофейни в Бишкеке. Сделан для портфолио.
 
-Currently, two official plugins are available:
+**Важно:** это демо. Заказы, брони, избранное и карта гостя хранятся только в браузере посетителя (`localStorage`) и никуда не отправляются. Оплаты нет. Адрес, телефон и почта — вымышленные.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Что внутри
 
-## React Compiler
+- 8 страниц: главная, меню, страница товара, корзина, оформление заказа, бронирование, «О кофейне», контакты (+ страница 404).
+- Меню: категории, поиск (на русском и английском), фильтры, сортировка, избранное. Фильтры сохраняются в адресе страницы — ссылкой можно поделиться.
+- Товар: размер, молоко, добавки, количество; цена пересчитывается сразу.
+- Корзина: изменение количества, удаление с отменой, сохранение после перезагрузки, рекомендации.
+- Оформление: самовывоз или доставка (150 сом, бесплатно от 2000, минимум 800), время, проверка телефона +996.
+- Бронирование: 14 дней вперёд, свободные и занятые слоты, 1–8 гостей, зоны зала, отмена брони.
+- Карта гостя: штамп за каждый напиток, 8-й — бесплатно, уровни гостя.
+- Русский и английский языки, цены в сомах.
+- Адаптация под телефон, планшет и компьютер; анимации отключаются, если в системе включено «уменьшить движение».
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Технологии
 
-## Expanding the Oxlint configuration
+React 19 · TypeScript · Vite · React Router 8 · Lucide Icons · шрифты Literata и Golos Text (локально, через Fontsource).
+Обычный CSS без UI-библиотек: анимации сделаны на CSS и встроенных View Transitions в React.
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+## Запуск на своём компьютере
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+Нужен Node.js 22.22 или новее.
+
+```bash
+npm install        # один раз — установить зависимости
+npm run dev        # запустить; откройте адрес, который появится в терминале
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Проверить готовую сборку перед публикацией:
+
+```bash
+npm run build      # собрать сайт в папку dist/
+npm run preview    # открыть собранную версию локально
+```
+
+## Где что менять
+
+| Что | Файл |
+|---|---|
+| Меню, цены, описания, опции молока и добавок | `src/data/products.ts` |
+| Все тексты интерфейса на двух языках | `src/i18n/strings.ts` |
+| Цвета, шрифты, кнопки, поля | `src/styles/base.css` |
+| Страницы | `src/pages/` |
+| Фотографии | `public/images/` (по две версии: 640 и 1280 px, WebP) |
+
+## Публикация на GitHub
+
+Проект уже в git (ветка `main`). Чтобы сохранить его на GitHub (репозиторий будет приватным):
+
+```bash
+gh repo create mora-coffee --private --source=. --remote=origin --push
+```
+
+## Публикация на Cloudflare Pages (бесплатно)
+
+Проект совместим с Cloudflare Pages: это статический сайт, сборка — `npm run build`, папка — `dist`.
+Переходы по страницам работают и при прямом заходе по ссылке: в `dist` нет файла `404.html`, поэтому Cloudflare отдаёт `index.html` для любых адресов.
+Файл `public/_headers` задаёт кэширование и базовые заголовки безопасности. Версия Node для сборки указана в `.node-version`.
+
+**Вариант 1 — через GitHub (сайт обновляется сам после каждого `git push`):**
+
+1. Зарегистрируйтесь на [dash.cloudflare.com](https://dash.cloudflare.com) — бесплатного плана достаточно.
+2. Workers & Pages → Create → Pages → Connect to Git → выберите репозиторий `mora-coffee`.
+3. Framework preset: **Vite** (или None), Build command: `npm run build`, Build output directory: `dist`.
+4. Save and Deploy. Через минуту сайт будет доступен по адресу вида `mora-coffee.pages.dev`.
+
+**Вариант 2 — из терминала:**
+
+```bash
+npx wrangler login                                        # откроется браузер, нажмите Allow
+npx wrangler pages project create mora-coffee --production-branch=main
+npm run build
+npx wrangler pages deploy dist --project-name=mora-coffee
+```
+
+## Проверки, которые прошёл проект
+
+- 48 автоматических сценариев в браузере (Playwright): меню, поиск, фильтры, товар, корзина, перезагрузка, оформление с ошибками и без, бронь и отмена, контакты, язык, 404, мобильное меню — без ошибок JavaScript.
+- Аудит всех страниц на 375, 768 и 1440 px: без горизонтальной прокрутки, битых ссылок и картинок.
+- Lighthouse (главная): компьютер — производительность 99, доступность 100, рекомендации 100, SEO 100; телефон (эмуляция медленной сети) — производительность 80, остальное 100.
+
+Следующий шаг для ускорения на телефонах — предварительная отрисовка страниц в HTML (prerender), чтобы первый экран появлялся до загрузки JavaScript.
+
+## Фотографии
+
+Все фото — с Unsplash по лицензии Unsplash (разрешено коммерческое использование). Авторы перечислены в [CREDITS.md](CREDITS.md) и на странице «О кофейне».

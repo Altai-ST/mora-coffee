@@ -174,10 +174,10 @@ main:has(.home) + .site-footer {
   animation: hero-draw 1.6s cubic-bezier(0.65, 0, 0.3, 1) 0.75s forwards;
 }
 .hero__macron {
-  left: 18%;
-  width: 64%;
-  top: -0.2em;
-  height: 0.08em;
+  left: 20%;
+  width: 60%;
+  top: -0.085em;
+  height: 0.06em;
 }
 .hero__macron path {
   stroke-width: 4px;
@@ -272,12 +272,16 @@ main:has(.home) + .site-footer {
   .hero__kanji {
     font-size: 1.75rem;
   }
+  .hero__o {
+    width: 0.88em;
+    height: 0.88em;
+  }
 }
 
 /* ───── «Ма» ───── */
 
 .ma {
-  padding-block: clamp(72px, 11vw, 168px);
+  padding-block: clamp(64px, 9vw, 136px);
 }
 .ma__img {
   grid-column: 1 / span 5;
@@ -329,7 +333,7 @@ main:has(.home) + .site-footer {
 /* ───── сезон ───── */
 
 .season {
-  padding-block: clamp(72px, 11vw, 168px);
+  padding-block: clamp(64px, 9vw, 136px);
 }
 .season__head {
   display: grid;
@@ -451,7 +455,7 @@ main:has(.home) + .site-footer {
 /* ───── ритуал ───── */
 
 .ritual {
-  padding-block: clamp(72px, 11vw, 168px);
+  padding-block: clamp(64px, 9vw, 136px);
 }
 .ritual__media {
   grid-column: 1 / span 5;
@@ -504,7 +508,7 @@ main:has(.home) + .site-footer {
 /* ───── из меню ───── */
 
 .excerpt {
-  padding-block: clamp(72px, 11vw, 168px);
+  padding-block: clamp(64px, 9vw, 136px);
 }
 .excerpt__aside {
   grid-column: 1 / span 4;
@@ -598,7 +602,7 @@ main:has(.home) + .site-footer {
 /* ───── карта гостя ───── */
 
 .loyalty-sec {
-  padding-block: clamp(72px, 11vw, 168px);
+  padding-block: clamp(64px, 9vw, 136px);
 }
 .loyalty-sec__text {
   grid-column: 1 / span 5;
@@ -720,7 +724,7 @@ main:has(.home) + .site-footer {
 /* ───── заходите ───── */
 
 .visit {
-  padding-block: clamp(72px, 11vw, 168px);
+  padding-block: clamp(64px, 9vw, 136px);
 }
 .visit__img {
   grid-column: 1 / span 6;

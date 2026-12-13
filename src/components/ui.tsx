@@ -14,6 +14,7 @@ export function Photo({
   alt,
   sizes = '100vw',
   priority = false,
+  eager = false,
   className,
   style,
 }: {
@@ -21,6 +22,8 @@ export function Photo({
   alt: string
   sizes?: string
   priority?: boolean
+  /** грузить сразу, без высокого приоритета (для фото, которое на телефоне попадает в первый экран) */
+  eager?: boolean
   className?: string
   style?: CSSProperties
 }) {
@@ -33,7 +36,7 @@ export function Photo({
       width={meta.w}
       height={meta.h}
       alt={alt}
-      loading={priority ? 'eager' : 'lazy'}
+      loading={priority || eager ? 'eager' : 'lazy'}
       decoding={priority ? 'sync' : 'async'}
       fetchPriority={priority ? 'high' : 'auto'}
       className={className}

@@ -139,7 +139,7 @@ export default function Reserve() {
       <div className="reserve-grid">
         <div className="reserve-media">
           <Reveal variant="clip" className="reserve-media__img">
-            <Photo name="interior-window" alt={t('reserve.imgAlt')} sizes="(min-width: 960px) 38vw, 100vw" />
+            <Photo name="interior-chairs" alt={t('reserve.imgAlt')} sizes="(min-width: 960px) 38vw, 100vw" />
           </Reveal>
         </div>
 

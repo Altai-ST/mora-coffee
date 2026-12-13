@@ -102,7 +102,7 @@ function Ma() {
     <section className="ma" data-tone="light" aria-labelledby="ma-title">
       <div className="wrap grid12">
         <Reveal variant="clip" className="ma__img">
-          <Photo name="interior-counter" alt={t('ma.imgAlt')} sizes="(min-width: 900px) 42vw, 100vw" />
+          <Photo name="interior-counter" alt={t('ma.imgAlt')} sizes="(min-width: 900px) 42vw, 82vw" eager />
         </Reveal>
         <div className="ma__text">
           <span className="kanji ma__kanji" aria-hidden="true">

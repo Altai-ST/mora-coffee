@@ -131,7 +131,14 @@ function Header() {
               <X size={24} strokeWidth={1.6} aria-hidden="true" />
             </button>
           </div>
-          <nav className="mnav__links" aria-label={t('nav.main')}>
+          <nav
+            className="mnav__links"
+            aria-label={t('nav.main')}
+            onClick={(e) => {
+              // закрываем сразу по нажатию, не дожидаясь загрузки страницы
+              if ((e.target as HTMLElement).closest('a')) dialog.current?.close()
+            }}
+          >
             <NavLink to="/" end>
               {t('nav.home')}
             </NavLink>

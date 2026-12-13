@@ -28,7 +28,6 @@ export const images = {
   'interior-window': { w: 1280, h: 853, author: "Takafumi Yamashita", username: 'yamashita0129', photo: 'FTvkl9IJ5zw' },
   'interior-counter': { w: 1080, h: 1440, author: "isaac.", username: 'theisaacmatthew', photo: '0HTG77dXHyY' },
   'interior-table': { w: 960, h: 1440, author: "Dmitrii Filatov", username: 'dmitrii_filatov', photo: 'j6ERcKXdlXw' },
-  'interior-bar': { w: 1080, h: 1440, author: "Keghan Crossland", username: 'keghancphoto', photo: 'ZZxmc66SjfM' },
   'interior-chairs': { w: 1280, h: 853, author: "JIRAN FAMILY", username: 'jiranfamily', photo: 'cceRffKgi6k' },
   'beans-bowl': { w: 1080, h: 1440, author: "Alin Luna", username: 'alin_luna', photo: 'lGl3spVIU0g' },
   'beans-cup': { w: 959, h: 1440, author: "pariwat pannium", username: 'pariwatt', photo: 'S8daAB_nJSg' },

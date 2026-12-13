@@ -223,6 +223,7 @@ export default function Checkout() {
                 <span className="choice__face">{t('checkout.later')}</span>
               </label>
             </div>
+            {slots.length === 0 && <p className="field__hint">{t('checkout.laterOff')}</p>}
             {when === 'later' && (
               <Field label={t('checkout.time')} error={errors.time} required className="fs__field">
                 {(props) => (

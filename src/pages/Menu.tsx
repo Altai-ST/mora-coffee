@@ -149,7 +149,7 @@ export default function Menu() {
             }}
           />
           {query && (
-            <button type="button" className="icon-btn menu-search__clear" aria-label={t('menu.reset')} onClick={() => update({ q: null })}>
+            <button type="button" className="icon-btn menu-search__clear" aria-label={t('menu.clearSearch')} onClick={() => update({ q: null })}>
               <X size={16} aria-hidden="true" />
             </button>
           )}
