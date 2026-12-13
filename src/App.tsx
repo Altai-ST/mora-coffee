@@ -35,7 +35,10 @@ const router = createBrowserRouter([
       { path: '*', ...page(() => import('./pages/NotFound')) },
     ],
   },
-])
+], {
+  // на GitHub Pages сайт живёт в подпапке /mora-coffee/
+  basename: import.meta.env.BASE_URL.replace(/\/$/, '') || '/',
+})
 
 export default function App() {
   return <RouterProvider router={router} />

@@ -9,6 +9,8 @@ import type { StringKey } from '../i18n/strings'
 
 /* ───── Фото с srcset и размерами (без скачков вёрстки) ───── */
 
+const BASE = import.meta.env.BASE_URL
+
 export function Photo({
   name,
   alt,
@@ -30,8 +32,8 @@ export function Photo({
   const meta = images[name]
   return (
     <img
-      src={`/images/${name}-1280.webp`}
-      srcSet={`/images/${name}-640.webp 640w, /images/${name}-1280.webp ${meta.w}w`}
+      src={`${BASE}images/${name}-1280.webp`}
+      srcSet={`${BASE}images/${name}-640.webp 640w, ${BASE}images/${name}-1280.webp ${meta.w}w`}
       sizes={sizes}
       width={meta.w}
       height={meta.h}

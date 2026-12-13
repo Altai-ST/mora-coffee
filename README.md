@@ -47,13 +47,16 @@ npm run preview    # открыть собранную версию локаль
 | Страницы | `src/pages/` |
 | Фотографии | `public/images/` (по две версии: 640 и 1280 px, WebP) |
 
+**Сайт:** https://altai-st.github.io/mora-coffee/
+
+## GitHub Pages
+
+Сайт публикуется автоматически после каждого `git push` в ветку `main` — это делает GitHub Actions (`.github/workflows/deploy-pages.yml`).
+Ход публикации виден на вкладке **Actions** репозитория. При сборке для GitHub Pages задаётся `BASE_PATH=/mora-coffee/`, потому что сайт живёт в подпапке; для копии `404.html` прямые ссылки на любые страницы тоже открываются.
+
 ## Публикация на GitHub
 
-Проект уже в git (ветка `main`). Чтобы сохранить его на GitHub (репозиторий будет приватным):
-
-```bash
-gh repo create mora-coffee --private --source=. --remote=origin --push
-```
+Репозиторий: https://github.com/Altai-ST/mora-coffee
 
 ## Публикация на Cloudflare Pages (бесплатно)
 
